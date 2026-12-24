@@ -138,146 +138,184 @@ class Program
         };
     }
 
-    // Query 7 - Pagination
-    public List<Student> Pagination()
-    {
-        return students
-            .OrderByDescending(s => s.GPA)
-            .Skip(1)
-            .Take(2)
-            .ToList();
-    }
+//    // Query 7 - Pagination
+//    public List<Student> Pagination()
+//    {
+//        return students
+//            .OrderByDescending(s => s.GPA)
+//            .Skip(1)
+//            .Take(2)
+//            .ToList();
+//    }
 
-    // Query 8 - FirstOrDefault
-    public Student? SafeSingleItemRetrieval()
-    {
-        return students.FirstOrDefault(
-            s => s.Department == "CIVIL"
-        );
-    }
+//    // Query 8 - FirstOrDefault
+//    public Student? SafeSingleItemRetrieval()
+//    {
+//        return students.FirstOrDefault(
+//            s => s.Department == "CIVIL"
+//        );
+//    }
 
-    // Query 9 - SingleOrDefault
-    public Student? UniqueIdLookup()
-    {
-        return students.SingleOrDefault(s => s.Id == 2);
-    }
+//    // Query 9 - SingleOrDefault
+//    public Student? UniqueIdLookup()
+//    {
+//        return students.SingleOrDefault(s => s.Id == 2);
+//    }
 
-    // Query 10 - Any and All
-    public (bool hasLowGpa, bool isAllAreAdults) CheckingConditions()
-    {
-        bool hasLowGpa = students.Any(s => s.GPA < 7.0);
+//    // Query 10 - Any and All
+//    public (bool hasLowGpa, bool isAllAreAdults) CheckingConditions()
+//    {
+//        bool hasLowGpa = students.Any(s => s.GPA < 7.0);
 
-        bool isAllAreAdults = students.All(s => s.Age >= 18);
+//        bool isAllAreAdults = students.All(s => s.Age >= 18);
 
-        return (hasLowGpa, isAllAreAdults);
-    }
+//        return (hasLowGpa, isAllAreAdults);
+//    }
 
-    //Query 11
-    /// <summary>
-    /// Query 11 - Basic Aggregations (Count, Average, Max, Min)
-    /// </summary>
-    /// <returns>Tuple values</returns>
-    public (int totalCsStudents, double averageGpa, double highestGpa) BasicAggrigations()
-    {
-        int csCount = students.Count(s => s.Department == "CS");
-        double avgGpa = students.Average(s => s.GPA);
-        double highestGpa = students.Max(s => s.GPA);
+//    //Query 11
+//    /// <summary>
+//    /// Query 11 - Basic Aggregations (Count, Average, Max, Min)
+//    /// </summary>
+//    /// <returns>Tuple values</returns>
+//    public (int totalCsStudents, double averageGpa, double highestGpa) BasicAggrigations()
+//    {
+//        int csCount = students.Count(s => s.Department == "CS");
+//        double avgGpa = students.Average(s => s.GPA);
+//        double highestGpa = students.Max(s => s.GPA);
 
-        return (csCount, avgGpa, highestGpa);
-    }
+//        return (csCount, avgGpa, highestGpa);
+//    }
 
-    /// <summary>
-    /// Query 12 - Remove Duplicates (Distinct / DistinctBy)
-    /// Goal: List all unique departments offered.
-    /// </summary>
-    public List<string> RemoveDuplicates()
-    {
-        return [.. students.Select(s => s.Department).Distinct()];
-        // Or in modern .NET: 
-        // return students.DistinctBy(s => s.Department);       
-    }
+//    /// <summary>
+//    /// Query 12 - Remove Duplicates (Distinct / DistinctBy)
+//    /// Goal: List all unique departments offered.
+//    /// </summary>
+//    public List<string> RemoveDuplicates()
+//    {
+//        return [.. students.Select(s => s.Department).Distinct()];
+//        // Or in modern .NET: 
+//        // return students.DistinctBy(s => s.Department);       
+//    }
 
-    /// <summary>
-    /// Query 13 - Grouping Data (GroupBy)
-    /// Goal: Group students by department and calculate the average GPA per department.
-    /// </summary>
-    /// <returns></returns>
+//    /// <summary>
+//    /// Query 13 - Grouping Data (GroupBy)
+//    /// Goal: Group students by department and calculate the average GPA per department.
+//    /// </summary>
+//    /// <returns></returns>
     
-    public record StudentGroupingData(string Department, int StudentCount, decimal AverageGPA); // no need to make class can work directly
+//    public record StudentGroupingData(string Department, int StudentCount, decimal AverageGPA); // no need to make class can work directly
 
 
-    public List<StudentGroupingData> GroupingData()
+//    public List<StudentGroupingData> GroupingData()
+//    {
+//        return [.. students.GroupBy(s => s.Department)
+//                           .Select(group => new StudentGroupingData(
+//                                group.Key,
+//                                group.Count(),
+//                                Convert.ToDecimal(Math.Round(group.Average(s => s.GPA), 2))
+//                           ))];
+//    }
+//    static void Main()
+//    {
+//        Program obj = new Program();
+
+//        // Query 7
+//        Console.WriteLine("Query 7 - Pagination");
+
+//        var paginatedStudents = obj.Pagination();
+
+//        foreach (var student in paginatedStudents)
+//        {
+//            Console.WriteLine($"{student.Name} - {student.GPA}");
+//        }
+
+//        // Query 8
+//        Console.WriteLine("\nQuery 8 - FirstOrDefault");
+
+//        var safeStudent = obj.SafeSingleItemRetrieval();
+
+//        Console.WriteLine(safeStudent?.Name ?? "Student not found");
+
+//        // Query 9
+//        Console.WriteLine("\nQuery 9 - SingleOrDefault");
+
+//        var uniqueStudent = obj.UniqueIdLookup();
+
+//        Console.WriteLine(uniqueStudent?.Name ?? "Student not found");
+
+//        // Query 10
+//        Console.WriteLine("\nQuery 10 - Any and All");
+
+//        var result = obj.CheckingConditions();
+
+//        Console.WriteLine($"Has Low GPA: {result.hasLowGpa}");
+//        Console.WriteLine($"All Are Adults: {result.isAllAreAdults}");
+
+//        //Query 11
+
+
+//        // Query 12
+//        Console.WriteLine("\nQUERY 12 - UNIQUE DEPARTMENTS");
+
+//        var departments = obj.RemoveDuplicates();
+
+//        foreach (var dept in departments)
+//        {
+//            Console.WriteLine(dept);
+//        }
+
+//        // Query 13
+//        Console.WriteLine("\nQUERY 13 - GROUPING DATA");
+
+//        var groups = obj.GroupingData();
+
+//        foreach (var group in groups)
+//        {
+//            Console.WriteLine($"Department: {group.Department}");
+//            Console.WriteLine($"Count: {group.Count}");
+//            Console.WriteLine($"Average GPA: {group.AverageGPA}");
+//        }
+//    }
+    
+//}
+
+
+// global declaration
+public record StudentCourse(string StudentName, string CourseName);
+
+// Method
+public List<StudentCourse> InnerJoin()
+{
+    // return students.Join(
+    //         enrollments,
+    //         student => student.Id,
+    //         enrollment => enrollment.StudentId,
+    //         (student, enrollment) => new
+    //         {
+    //             student.Name,
+    //             enrollment.CourseName
+    //         }).ToList();
+
+    return [.. students.Join(
+                enrollments,
+                student => student.Id,
+                enrollment => enrollment.StudentId,
+                (student, enrollment) => new StudentCourse(student.Name, enrollment.CourseName))];
+    }
+
+
+    /// <summary>
+    /// Query 15 - Flattening Nested Collections (SelectMany)
+    /// </summary>
+    /// <returns>List of unique string</returns>
+    public List<string> FlattingNestedCollections()
     {
-        return [.. students.GroupBy(s => s.Department)
-                           .Select(group => new StudentGroupingData(
-                                group.Key,
-                                group.Count(),
-                                Convert.ToDecimal(Math.Round(group.Average(s => s.GPA), 2))
-                           ))];
-    }
-    static void Main()
-    {
-        Program obj = new Program();
-
-        // Query 7
-        Console.WriteLine("Query 7 - Pagination");
-
-        var paginatedStudents = obj.Pagination();
-
-        foreach (var student in paginatedStudents)
+        var studentSkills = new List<(string Name, List<string> Skills)>
         {
-            Console.WriteLine($"{student.Name} - {student.GPA}");
-        }
+            ("Aarav", new() { "C#", "SQL" }),
+            ("Priya", new() { "Python", "C#", "Docker" })
+        };
 
-        // Query 8
-        Console.WriteLine("\nQuery 8 - FirstOrDefault");
-
-        var safeStudent = obj.SafeSingleItemRetrieval();
-
-        Console.WriteLine(safeStudent?.Name ?? "Student not found");
-
-        // Query 9
-        Console.WriteLine("\nQuery 9 - SingleOrDefault");
-
-        var uniqueStudent = obj.UniqueIdLookup();
-
-        Console.WriteLine(uniqueStudent?.Name ?? "Student not found");
-
-        // Query 10
-        Console.WriteLine("\nQuery 10 - Any and All");
-
-        var result = obj.CheckingConditions();
-
-        Console.WriteLine($"Has Low GPA: {result.hasLowGpa}");
-        Console.WriteLine($"All Are Adults: {result.isAllAreAdults}");
-
-        //Query 11
-
-
-        // Query 12
-        Console.WriteLine("\nQUERY 12 - UNIQUE DEPARTMENTS");
-
-        var departments = obj.RemoveDuplicates();
-
-        foreach (var dept in departments)
-        {
-            Console.WriteLine(dept);
-        }
-
-        // Query 13
-        Console.WriteLine("\nQUERY 13 - GROUPING DATA");
-
-        var groups = obj.GroupingData();
-
-        foreach (var group in groups)
-        {
-            Console.WriteLine($"Department: {group.Department}");
-            Console.WriteLine($"Count: {group.Count}");
-            Console.WriteLine($"Average GPA: {group.AverageGPA}");
-        }
+        // Flattens List<List<string>> into IEnumerable<string> -> ["C#", "SQL", "Python", "Docker"]
+        return [.. studentSkills.SelectMany(s => s.Skills).Distinct()];
     }
-    }
-}
-      
-
-
